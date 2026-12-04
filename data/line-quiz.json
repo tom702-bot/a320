@@ -82,26 +82,6 @@
       "limitations-review",
       "cargo-door"
     ],
-    "QF-019": [
-      "limitations-review",
-      "uprt-overspeed"
-    ],
-    "QF-020": [
-      "limitations-review",
-      "uprt-overspeed"
-    ],
-    "QF-021": [
-      "limitations-review",
-      "uprt-overspeed"
-    ],
-    "QF-022": [
-      "limitations-review",
-      "uprt-overspeed"
-    ],
-    "QF-023": [
-      "limitations-review",
-      "uprt-overspeed"
-    ],
     "QF-024": [
       "limitations-review",
       "uprt-overspeed"
@@ -321,40 +301,6 @@
     "QF-076": [
       "limitations-review",
       "supernumeraries"
-    ],
-    "QF-077": [
-      "limitations-review",
-      "fuel-system",
-      "cold-weather-preflight"
-    ],
-    "QF-078": [
-      "limitations-review",
-      "fuel-system",
-      "cold-weather-preflight"
-    ],
-    "QF-079": [
-      "limitations-review",
-      "fuel-system",
-      "cold-weather-preflight"
-    ],
-    "QF-080": [
-      "limitations-review",
-      "fuel-system",
-      "cold-weather-preflight"
-    ],
-    "QF-081": [
-      "limitations-review",
-      "fuel-system",
-      "cold-weather-preflight"
-    ],
-    "QF-082": [
-      "limitations-review",
-      "fuel-system",
-      "cold-weather-preflight"
-    ],
-    "QF-083": [
-      "limitations-review",
-      "fuel-system"
     ],
     "QF-084": [
       "limitations-review",

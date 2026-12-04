@@ -4,7 +4,7 @@ Checklist: V5 — April 2025, five user-supplied photos. All 74 visible rows are
 
 ## Coverage and limits
 
-- 123 multiple-choice questions: 92 existing source-reviewed limitations questions reused unchanged, plus 31 transformations of source-linked actions and conditions already present in the flow drills.
+- 111 multiple-choice questions: 80 existing source-reviewed limitations questions reused unchanged, plus 31 transformations of source-linked actions and conditions already present in the flow drills.
 - Selected material in 29 A321P2F checklist topics has quiz questions. The remaining 42 applicable topics retain reading routes and named company references; no unsupported answer key is graded. A topic with some questions is not a claim that every checklist subtopic has been tested.
 - The original PDFs were not re-reviewed for this interface conversion. New question evidence records identify the existing drill, step indices and whether the drill scope supplies a condition. Source hashes and page numbers preserve the existing source attribution. No new operational rule or company-policy answer is inferred.
 - Learn mode marks each answer immediately. Exam mode reveals explanations and updates progress only after all selected questions are answered. Missed answers can be retried. “Recalled twice” requires two consecutive correct answers to the question.
@@ -25,7 +25,7 @@ Question counts overlap where a sourced question supports more than one topic; e
 | 1 / Stage 1 | Crew entry door operation | Reading only: FCOM p. 2361; FCOM p. 2371 | — |
 | 1 / Stage 1 | Supervised exterior inspection | Reading only: FCOM p. 3619; FCOM p. 3635; QRH p. 261 | Local ramp safety procedures and supervised aircraft familiarisation |
 | 1 / Stage 1 | Flight deck door access (A330 only) | A330 only — excluded | — |
-| 1 / Stage 1 | Limitations (review) | 92 quiz questions + reading: FCOM p. 4093; FCOM p. 4189 | — |
+| 1 / Stage 1 | Limitations (review) | 80 quiz questions + reading: FCOM p. 4093; FCOM p. 4189 | — |
 | 1 / Stage 1 | Memory items (recall all) | Reading only: FCOM p. 2577 | — |
 | 1 / Stage 1 | Smoke curtain and 9G cargo net (A330) | A330 only — excluded | — |
 | 1 / Stage 1 | Pilot incapacitation actions | Reading only: FCTM p. 469 | — |
@@ -37,7 +37,7 @@ Question counts overlap where a sourced question supports more than one topic; e
 | 2 / Pre-flight | Supplementary procedures (FCOM PRO SUP) | 8 quiz questions + reading: FCOM p. 3875; FCOM p. 3881 | — |
 | 2 / Pre-flight | External power / APU | 15 quiz questions + reading: FCOM p. 3622; FCOM p. 3623 | — |
 | 2 / Pre-flight | Review aircraft documents | 8 quiz questions + reading: FCOM p. 3629 | Company Aircraft Documents Folder requirements; Technical Logbook, fuel-documentation and LIR procedures |
-| 2 / Pre-flight | Adverse weather (FCOM PRO SUP) | 13 quiz questions + reading: FCOM p. 3851; FCOM p. 3855; FCTM p. 355; QRH p. 293 | — |
+| 2 / Pre-flight | Adverse weather (FCOM PRO SUP) | 7 quiz questions + reading: FCOM p. 3851; FCOM p. 3855; FCTM p. 355; QRH p. 293 | — |
 | 2 / Pre-flight | Loadsheet | 6 quiz questions + reading: FCTM p. 144 | Company loadsheet and trapped-fuel accounting requirements; Last-minute change (LMC) limits and process |
 | 2 / Pre-flight | FAM Chapter 19 engineering / Aircraft Technical Log | Reading only: FCOM p. 3629 | Current FAM Chapter 19; Aircraft Technical Log procedures and applicable defect/dispatch references |
 | 2 / Pre-flight | Supernumerary passengers | 2 quiz questions + reading: QRH p. 319; QRH p. 319; FCTM p. 524 | Company supernumerary carriage and access policy |
@@ -55,7 +55,7 @@ Question counts overlap where a sourced question supports more than one topic; e
 | 2 / Climb | Transition altitude and level | Reading only: FCOM p. 3701; FCOM p. 3721; FCTM p. 121 | Current charted and regional transition procedures |
 | 2 / Cruise | RVSM considerations | Reading only: FCOM p. 4065; FCOM p. 4069 | — |
 | 2 / Cruise | FMGS failure | Reading only: FCTM p. 397; FCOM p. 891; QRH p. 53 | — |
-| 2 / Cruise | Review the fuel system and fuel transfer | 11 quiz questions + reading: FCOM p. 1527; FCOM p. 1544; FCOM p. 3158; FCOM p. 3150 | — |
+| 2 / Cruise | Review the fuel system and fuel transfer | 4 quiz questions + reading: FCOM p. 1527; FCOM p. 1544; FCOM p. 3158; FCOM p. 3150 | — |
 | 2 / Cruise | Company fuel policy | Reading only: FCOM p. 3707; FCOM p. 3711 | Current company fuel policy, pre-flight/in-flight requirements and DPA guidance |
 | 2 / Cruise | Communication with IOC, Maintenance Watch and Freight | Reading only: QRH p. 297; QRH p. 300; FCOM p. 1273; FCOM p. 1275; FCOM p. 2247 | Current Freight and MEDLINK contact/procedure details; verify contact currency |
 | 2 / Cruise | ECAM ADV, computer resets and circuit-breaker reset policy | 1 quiz questions + reading: FCTM p. 103; QRH p. 53; QRH p. 54 | Current company circuit-breaker reset policy |
@@ -67,7 +67,7 @@ Question counts overlap where a sourced question supports more than one topic; e
 | 2 / Cruise | Extended Diversion Time Operation (EDTO) | Reading only: QRH p. 314; FCOM p. 4059 | Current company EDTO approval, planning policy and CPE guidance |
 | 2 / Cruise | Metric altimetry (China operations) | Reading only: QRH p. 313 | Current China route/chart altimetry and ATC procedures |
 | 2 / Cruise | Volcanic ash — interpreting reports and procedures | Reading only: FCOM p. 3864; QRH p. 225; FCTM p. 487 | Current volcanic ash advisory, SIGMET and route weather |
-| 2 / Cruise | UPRT considerations — e.g. overspeed | 12 quiz questions + reading: FCOM p. 3491; FCTM p. 472; FCTM p. 488 | — |
+| 2 / Cruise | UPRT considerations — e.g. overspeed | 7 quiz questions + reading: FCOM p. 3491; FCTM p. 472; FCTM p. 488 | — |
 | 2 / Descent | Descent planning (profile and gates) | Reading only: FCOM p. 3711; FCOM p. 3721; FCTM p. 269 | Current company descent gates and profile policy |
 | 2 / Descent | CTA steps | Reading only: FCOM p. 3721 | Current charted CTA steps and company airspace/descent guidance |
 | 2 / Descent | Terrain awareness (CFIT) | Reading only: FCOM p. 2061; FCOM p. 3527; FCOM p. 3529 | Current approach/terrain charts and company terrain policy |

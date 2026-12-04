@@ -8,7 +8,8 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),json=f=>JSON.parse(read(f));
 const manuals=json('data/manuals.json'),questions=json('data/questions.json'),drills=json('data/drills.json'),patterns=json('data/patterns.json');
 assert.equal(manuals.FCOM.revision,'1 May 2026');assert.equal(manuals.QRH.revision,'1 May 2026');assert.equal(manuals.FCTM.revision,'25 September 2026');
-assert.equal(questions.length,92);assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);assert.equal(new Set(questions.map(q=>q.question.toLowerCase())).size,questions.length);
+assert(!questions.some(q=>/fuel temperature|\bVFE\b/i.test(q.question)),'Fuel temperature and flap speeds are excluded from limitations practice');
+assert.equal(questions.length,80);assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);assert.equal(new Set(questions.map(q=>q.question.toLowerCase())).size,questions.length);
 for(const [id,m]of Object.entries(manuals)){
  assert.equal(m.id,id);assert.equal(m.file,undefined);assert.equal(m.sha256.length,64);assert(m.size>1000000);assert(m.pages>300);
  m.outline.forEach(x=>{assert(x.title);assert(x.page>=1&&x.page<=m.pages);assert(x.end>=x.page&&x.end<=m.pages);});
@@ -46,7 +47,7 @@ assert(swContext.precache.includes('./vendor/pdfjs/wasm/openjpeg.wasm'),'Image d
 const privateReader=read('private-manuals.mjs');
 assert(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(privateReader),'Private reader must have no upload/network calls');
 assert(privateReader.includes("crypto.subtle.digest('SHA-256'"));
-console.log('Validated: no original PDFs; authorized integrated study content; 4 source fingerprints; 92 questions; 8 drills; 11 local patterns; page bounds, local links, branding, systems and syntax.');
+console.log('Validated: no original PDFs; authorized integrated study content; 4 source fingerprints; 80 questions; 8 drills; 11 local patterns; page bounds, local links, branding, systems and syntax.');
 
 require('./test-integrated-study.js');
 require('./test-crew-roles.js');
