@@ -2,7 +2,7 @@
 require('./test-roster.js');
 require('./test-full-flight.js');
 require('./test-cache-upgrade.js');
-require('./test-voice-coach.js');
+require('./test-access.js');
 require('./test-discussions.js');
 require('./test-line-quiz.js');
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),crypto=require('crypto'),vm=require('vm');

@@ -16,18 +16,18 @@ const context={
 vm.createContext(context);
 vm.runInContext(source.slice(0,source.indexOf("document.addEventListener('click'")),context);
 vm.runInContext('manuals=sourceManuals;questions=bank;patterns=[];drills=[];privateManuals={status:()=>({ready:false})};',context);
-const run=s=>vm.runInContext(s,context),url=run('VOICE_COACH_URL');
+const run=s=>vm.runInContext(s,context);
 node('quizSubject').value='ALL';node('quizMode').value='learn';node('quizLength').value='10';
 run('route()');
-assert(node('workspace').innerHTML.includes('href="'+url+'"'));
+assert(!/voice coach|vercel/i.test(node('workspace').innerHTML));
 assert(!node('workspace').innerHTML.includes('value="voice"'));
 assert(!node('workspace').innerHTML.includes('Start voice quiz'));
-run('home()');assert(node('workspace').innerHTML.includes('href="'+url+'"'));
+run('home()');assert(!/voice coach|vercel/i.test(node('workspace').innerHTML));
 
 // Old bookmarks must leave the retired route without starting a scored quiz.
 context.location.hash='#limitations/voice';
-const progress=run('JSON.stringify(saved)');run('route()');
-assert.deepEqual(redirects,[url]);assert.equal(run('activeRun'),null);assert.equal(run('JSON.stringify(saved)'),progress);
+run('route()');
+assert.deepEqual(redirects,[]);assert.equal(run('activeRun'),null);assert(node('workspace').innerHTML.includes('quizSubject'));
 
 // Learn, completed/incomplete exams and flashcards work with no old voice globals.
 context.location.hash='#limitations/quick';run('route()');
@@ -45,7 +45,18 @@ run('saved.questions={};startQuiz(false);revealFlash(activeRun.pool[0])');node('
 assert.equal(run('Object.keys(saved.questions).length'),0);assert.equal(run('activeRun.answers[0]'),true);
 assert(!/VoiceQuiz|VoiceLines/.test(source));
 for(const file of ['index.html','A321P2F_Trainer.html','A321P2F_Checkride_Trainer.html']){
- const html=read(file);assert(html.includes('href="'+url+'"'));assert(!/voice-(?:lines|quiz)\.js/.test(html));
+ const html=read(file);assert(!/voice coach|vercel/i.test(html));assert(!/voice-(?:lines|quiz)\.js/.test(html));
+}
+
+for(const file of ["index.html","engine.html","electrical.html","hydraulic.html","integration.html","roster.html","A321P2F_Trainer.html","A321P2F_Checkride_Trainer.html","app.html"]){
+ const html=read(file);
+ assert(html.includes('<template id="study-content">'),file);
+ assert(html.includes('data-lock'),file);
+ assert(html.includes('</template><script src="access.js?'),file);
+ for(const [,path] of html.matchAll(/<script src="([^"]+)"/g)){
+   assert(read('sw.js').includes("'./"+path+"'"),file+' missing offline script '+path);
+ }
+ assert(read('sw.js').includes('./'+file),file);
 }
 
 // Updating an installed trainer clears its retired audio shell, preserving other sites.
@@ -58,5 +69,5 @@ for(const file of ['index.html','A321P2F_Trainer.html','A321P2F_Checkride_Traine
  assert(sw.assets.every(x=>!/voice|speech-worker|answer-worker/.test(x)));
  let activated;handlers.activate({waitUntil:p=>activated=p});await activated;
  assert.deepEqual(removed,[oldCache]);
- console.log('Passed: live-coach links and old bookmarks; Learn/Exam/Flashcards without retired voice code; old audio-cache retirement.');
+ console.log('Passed: browser lock coverage and retired bookmarks; Learn/Exam/Flashcards without retired voice code; old audio-cache retirement.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -31,13 +31,9 @@ A personal study site built around the supplied FCOM, FCTM and QRH, FCOM and QRH
 - Local PDF loading (FCOM 4,364 pages; FCTM 532; QRH 330), section browsing, private full-text search, source page links and optional browser storage for offline use.
 - Preserved engine, electrical, hydraulic and cross-system illustrative explorers; corrected engine limitations and updated source links. Simplified model assumptions remain explicit and are not a full aircraft-specific simulation.
 
-## Voice coach
+## Offline browser lock
 
-Choose **Voice coach** in the navigation or **Limitations → Open voice coach**. The live coach opens in the same tab at https://a321p2f-voice-coach.vercel.app/. Use **Back to trainer** to return. Old `#limitations/voice` bookmarks also open the live coach. The prerecorded quiz, recordings and local speech models have been retired.
-
-Sign in with the owner’s Vercel account, select open conversation or quiz mode, then start the conversation and allow microphone access. The coach uses the existing 92-question A321P2F bank. You can answer in short phrases and ask follow-up questions. It works independently of a PC, with an internet connection and a supported browser.
-
-Live conversations incur OpenAI API usage charges. The API key remains a private production secret on the coach’s server. Voice-session feedback is separate from the trainer’s scored mastery and progress. Private manuals remain on the learner’s device.
+The trainer, roster and interactive systems share a browser password prompt. Lock ends the session, and 30 minutes without interaction locks the tab. Use the latest site online once before relying on offline access. This is a convenience feature. The repository and static assets remain public, and browser storage is not encrypted by the lock. Do not publish private files or credentials.
 
 ## Source fidelity
 
@@ -47,6 +43,6 @@ The prior aircraft training payloads have been superseded by the new source set.
 
 ## Implementation
 
-Static HTML/CSS/JavaScript with no analytics or user-data upload API. The live voice coach is a separately hosted private service linked from the trainer. index.html and the two A321P2F standalone entry pages are identical. trainer.js owns the study experience; data/ contains navigation metadata and authored learning content. private-manuals.mjs uses locally bundled Mozilla PDF.js (Apache-2.0) to read selected File objects. sw.js caches the study shell and reader software. Do not add original PDFs or manual content beyond the specifically authorized integrated study dataset.
+Static HTML/CSS/JavaScript with no analytics or user-data upload API. index.html, app.html and the two A321P2F standalone entry pages are identical. trainer.js owns the study experience; data/ contains navigation metadata and authored learning content. private-manuals.mjs uses locally bundled Mozilla PDF.js (Apache-2.0) to read selected File objects. sw.js caches the study shell and reader software. Do not add original PDFs or manual content beyond the specifically authorized integrated study dataset.
 
 Run node validate-trainer.js for source integrity, page bounds, question structure, local links, branding and syntax checks. Run node test-trainer.js for application logic checks. Browser checks exercise full quizzes, flow recall, procedure navigation, manual readers, search and responsive layouts.
