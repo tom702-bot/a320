@@ -64,7 +64,7 @@ footer{padding:12px 0 calc(24px + env(safe-area-inset-bottom))}
 <script src="roster.js?v=85"></script>
 <script>
 'use strict';
-const el=id=>document.getElementById(id), key='a320.webcis.v1', day=86400000;
+const el=id=>document.getElementById(id), key=location.pathname.split('/').at(-2)+'.webcis.v1', day=86400000;
 const fmt=(ms,opts={day:'numeric',month:'short'})=>new Date(ms).toLocaleDateString('en-AU',{...opts,timeZone:'UTC'});
 const date=ms=>fmt(ms,{weekday:'short',day:'numeric',month:'short'});
 const clock=t=>escapeText(t.slice(0,2)+':'+t.slice(2));

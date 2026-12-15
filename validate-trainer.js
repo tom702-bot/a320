@@ -1,4 +1,5 @@
 'use strict';
+require('./test-roster.js');
 require('./test-full-flight.js');
 require('./test-cache-upgrade.js');
 require('./test-voice-coach.js');
