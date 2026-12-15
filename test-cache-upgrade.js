@@ -26,11 +26,11 @@ const request=async path=>{let result;handlers.fetch({request:{url:absolute(path
  assert(network.includes(absolute(manualUrl)));assert(network.includes(absolute(readerUrl)));
  // The same versioned resources must also be in the installed shell for offline reloads.
  let installing;handlers.install({waitUntil:p=>installing=p});await installing;
- for(const name of ['manuals','questions','patterns','drills','discussions','line-quiz','full-flight']){
+ for(const name of ['manuals','questions','patterns','drills','discussions','line-quiz']){
   const url=vm.runInNewContext(dataCall,{f:name});
   assert(installed.has(absolute(url)),'Missing offline startup data '+url);
  }
- assert(installed.has(absolute(readerUrl)),'Missing offline reader module');
+ assert(!sw.assets.some(x=>x.includes('data/full-flight.json')));assert(installed.has(absolute(readerUrl)),'Missing offline reader module');
  for(const file of ['index.html','A321P2F_Trainer.html','A321P2F_Checkride_Trainer.html','app.html']){
   const script=read(file).match(/src="(trainer\.js[^\"]*)"/)[1];
   assert.equal(new URL(script,scope).search,new URL(manualUrl,scope).search,'Entry script and data must share the release version');

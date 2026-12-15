@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceNote": "Limitations questions reuse the existing source-reviewed bank unchanged. Additional multiple-choice questions are transformations of the existing source-linked drill actions and conditions. The original PDFs were not re-reviewed during this conversion; no new operational rules or company policy answers are inferred.",
+  "sourceNote": "80 shared limitations, 31 drill questions and 41 focused manual questions. Check the referenced edition, conditions and aircraft applicability. Discussion coverage is broader than scored practice.",
   "limitationsTopics": {
     "QF-001": [
       "limitations-review",
@@ -1351,6 +1351,1195 @@
           0
         ],
         "includesScope": true
+      }
+    },
+    {
+      "id": "EFA-internal-communications",
+      "question": "Which system hosts the service interphone?",
+      "topics": [
+        "internal-communications"
+      ],
+      "options": [
+        "CIDS",
+        "AMU",
+        "FMGC",
+        "DMC"
+      ],
+      "answer": 0,
+      "explanation": "The service jacks use CIDS. The flight interphone is a different system.",
+      "manual": "FCOM",
+      "pages": [
+        1265
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 1265 · Communication between flight deck, courier area and MDCC",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 1265
+      }
+    },
+    {
+      "id": "EFA-company-briefings",
+      "question": "Where does the departure CTWO+ briefing put the altimeter cross-check?",
+      "topics": [
+        "company-briefings"
+      ],
+      "options": [
+        "Operational",
+        "Chart",
+        "Terrain",
+        "Weather"
+      ],
+      "answer": 3,
+      "explanation": "Section 21.27.1 groups QNH and altimeters with weather.",
+      "manual": "FAM",
+      "pages": [
+        447
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 447 · Company and CTWO+ briefings",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 447
+      }
+    },
+    {
+      "id": "EFA-crew-entry-door",
+      "question": "Which door does L FWD CABIN identify on the freighter DOOR/OXY display?",
+      "topics": [
+        "crew-entry-door"
+      ],
+      "options": [
+        "Main deck cargo door",
+        "Rear cargo door",
+        "Crew entry door",
+        "Bulk cargo door"
+      ],
+      "answer": 2,
+      "explanation": "The freighter retains a cabin label for the forward crew entrance.",
+      "manual": "FCOM",
+      "pages": [
+        2361
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 2361 · Crew entry door operation",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 2361
+      }
+    },
+    {
+      "id": "EFA-exterior-inspection",
+      "question": "What condition is listed for the refuel coupling during the walkaround?",
+      "topics": [
+        "exterior-inspection"
+      ],
+      "options": [
+        "Extended",
+        "Closed",
+        "Open",
+        "Removed"
+      ],
+      "answer": 1,
+      "explanation": "The coupling has a closure check. The nearby magnetic level indicators have a flush check.",
+      "manual": "FCOM",
+      "pages": [
+        3639
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3639 · Supervised exterior inspection",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3639
+      }
+    },
+    {
+      "id": "EFA-memory-items",
+      "question": "Which pair appears under SURV in the memory index?",
+      "topics": [
+        "memory-items"
+      ],
+      "options": [
+        "Braking and stall recovery",
+        "TAWS and TCAS",
+        "Emergency descent and braking",
+        "Unreliable speed and stall recovery"
+      ],
+      "answer": 1,
+      "explanation": "Both alert systems have separate caution and warning entries in SURV. Rehearse the complete items separately.",
+      "manual": "FCOM",
+      "pages": [
+        2577
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 2577 · Memory items (recall all)",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 2577
+      }
+    },
+    {
+      "id": "EFA-pilot-incapacitation",
+      "question": "Which form of incapacitation does the FCTM explicitly include?",
+      "topics": [
+        "pilot-incapacitation"
+      ],
+      "options": [
+        "Partial loss of function",
+        "Only unconsciousness",
+        "Only sudden death",
+        "Only events with advance symptoms"
+      ],
+      "answer": 0,
+      "explanation": "Incapacitation spans partial to complete loss of function and can occur without warning symptoms.",
+      "manual": "FCTM",
+      "pages": [
+        469
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 469 · Pilot incapacitation actions",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 469
+      }
+    },
+    {
+      "id": "EFA-runway-markings",
+      "question": "What must the crew confirm when using runway markings as a line-up aid?",
+      "topics": [
+        "runway-markings"
+      ],
+      "options": [
+        "Runway number alone",
+        "Landing distance alone",
+        "Centreline lighting intensity",
+        "Intended runway and intersection"
+      ],
+      "answer": 3,
+      "explanation": "The check includes the point of entry as well as runway identity.",
+      "manual": "FCOM",
+      "pages": [
+        3690
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3690 · Runway markings, touchdown zone and aiming point",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3690
+      }
+    },
+    {
+      "id": "EFA-stable-approach",
+      "question": "Which height reference does FAM 21.73 use for the 1,000 ft gate?",
+      "topics": [
+        "stable-approach"
+      ],
+      "options": [
+        "Pressure altitude",
+        "Flight level",
+        "HAA",
+        "Height above the threshold only"
+      ],
+      "answer": 2,
+      "explanation": "The company gate is referenced to height above aerodrome. Review all criteria on the source page.",
+      "manual": "FAM",
+      "pages": [
+        493
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 493 · Stable approach criteria",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 493
+      }
+    },
+    {
+      "id": "EFA-efb-backup",
+      "question": "Which backup device does the FAM recognise as an approved EFB?",
+      "topics": [
+        "efb-backup"
+      ],
+      "options": [
+        "Any personal iPad",
+        "Any tablet with charts",
+        "Onboard Operational Spare iPad",
+        "A phone with downloaded charts"
+      ],
+      "answer": 2,
+      "explanation": "The spare is an approved alternative to the company-issued iPad.",
+      "manual": "FAM",
+      "pages": [
+        436
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 436 · EFB backup procedures",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 436
+      }
+    },
+    {
+      "id": "EFA-engineering-log",
+      "question": "Which certificate is part of the technical log status review in 21.27.2?",
+      "topics": [
+        "engineering-log"
+      ],
+      "options": [
+        "Air Operator Certificate",
+        "Certificate of Release to Service",
+        "Radio operator certificate",
+        "Noise certificate"
+      ],
+      "answer": 1,
+      "explanation": "The serviceability check includes the release to service and refers to the relevant engineering section.",
+      "manual": "FAM",
+      "pages": [
+        448
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 448 · FAM Chapter 19 engineering / Aircraft Technical Log",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 448
+      }
+    },
+    {
+      "id": "EFA-rejected-takeoff",
+      "question": "Which condition is specifically identified as a threat to a successful RTO?",
+      "topics": [
+        "rejected-takeoff"
+      ],
+      "options": [
+        "Tyre damage",
+        "A long runway",
+        "A reduced taxi distance",
+        "A clean windshield"
+      ],
+      "answer": 0,
+      "explanation": "The FCTM identifies tyre and brake condition among the factors that can impair stopping.",
+      "manual": "FCTM",
+      "pages": [
+        477
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 477 · Rejected takeoff (RTO decision-making scenarios)",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 477
+      }
+    },
+    {
+      "id": "EFA-opt-rec-max",
+      "question": "Which parameter is maximised at OPT ALT in the FCOM definition?",
+      "topics": [
+        "opt-rec-max"
+      ],
+      "options": [
+        "Groundspeed",
+        "Climb rate",
+        "Available thrust",
+        "Specific range"
+      ],
+      "answer": 3,
+      "explanation": "OPT ALT is defined by peak specific range. REC MAX is a separate limit.",
+      "manual": "FCOM",
+      "pages": [
+        4333
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 4333 · OPT and REC MAX (UPRT considerations)",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 4333
+      }
+    },
+    {
+      "id": "EFA-transition",
+      "question": "Who is assigned the transition-altitude barometric reference cross-check in climb?",
+      "topics": [
+        "transition"
+      ],
+      "options": [
+        "PF alone",
+        "PM alone",
+        "Captain alone",
+        "Both pilots"
+      ],
+      "answer": 3,
+      "explanation": "Both listed transition-altitude entries assign the standard setting and cross-check to BOTH.",
+      "manual": "FCOM",
+      "pages": [
+        3702
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3702 · Transition altitude and level",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3702
+      }
+    },
+    {
+      "id": "EFA-rvsm",
+      "question": "What does the FCOM distinguish from aircraft RVSM design compliance?",
+      "topics": [
+        "rvsm"
+      ],
+      "options": [
+        "ATIS receipt",
+        "A route database update",
+        "Operator operational approval",
+        "A maintenance release alone"
+      ],
+      "answer": 2,
+      "explanation": "The general section also requires approval from the operator’s national authority. Equipment lists vary by aircraft.",
+      "manual": "FCOM",
+      "pages": [
+        4065
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 4065 · RVSM considerations",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 4065
+      }
+    },
+    {
+      "id": "EFA-fmgs-failure",
+      "question": "In a single FMGC failure, what happens to an engaged autopilot on the affected side?",
+      "topics": [
+        "fmgs-failure"
+      ],
+      "options": [
+        "It automatically becomes AP2",
+        "It disconnects",
+        "It stays engaged indefinitely",
+        "It enters LAND mode"
+      ],
+      "answer": 1,
+      "explanation": "The affected-side AP disconnects. Review the applicable failure procedure for subsequent management.",
+      "manual": "FCTM",
+      "pages": [
+        397
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 397 · FMGS failure",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 397
+      }
+    },
+    {
+      "id": "EFA-fuel-policy",
+      "question": "Who cross-checks the PF’s announced fuel check in section 21.27.3?",
+      "topics": [
+        "fuel-policy"
+      ],
+      "options": [
+        "PM",
+        "Dispatcher",
+        "Refueller",
+        "Load controller"
+      ],
+      "answer": 0,
+      "explanation": "The crew check pairs PF announcements with PM cross-checks after refuelling and before departure.",
+      "manual": "FAM",
+      "pages": [
+        448
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 448 · Company fuel policy",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 448
+      }
+    },
+    {
+      "id": "EFA-company-communications",
+      "question": "Who retains responsibility when flight crew communications are delegated?",
+      "topics": [
+        "company-communications"
+      ],
+      "options": [
+        "Pilot in command",
+        "Dispatcher",
+        "Receiving controller",
+        "Maintenance Watch"
+      ],
+      "answer": 0,
+      "explanation": "Section 21.11 assigns responsibility to the PIC and allows another flight crew member to handle communications.",
+      "manual": "FAM",
+      "pages": [
+        437
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 437 · Communication with IOC, Maintenance Watch and Freight",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 437
+      }
+    },
+    {
+      "id": "EFA-libik",
+      "question": "Which process explains why extinguishing visible lithium battery flames may be insufficient?",
+      "topics": [
+        "libik"
+      ],
+      "options": [
+        "Cabin pressure loss",
+        "Radio interference",
+        "Hydraulic cavitation",
+        "Thermal runaway"
+      ],
+      "answer": 3,
+      "explanation": "Thermal runaway in the cells can continue after the flames are extinguished. Refer to the applicable procedure for response.",
+      "manual": "FCTM",
+      "pages": [
+        530
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 530 · Lithium-Ion Battery Incident Kit (LIBIK)",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 530
+      }
+    },
+    {
+      "id": "EFA-weather-radar",
+      "question": "What physical property underlies weather detection by airborne radar?",
+      "topics": [
+        "weather-radar"
+      ],
+      "options": [
+        "Static pressure alone",
+        "Temperature lapse rate",
+        "Reflectivity of water droplets",
+        "VHF field strength"
+      ],
+      "answer": 2,
+      "explanation": "Droplet characteristics and quantity influence echo intensity.",
+      "manual": "FCTM",
+      "pages": [
+        169
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 169 · Weather radar operation and thunderstorm avoidance",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 169
+      }
+    },
+    {
+      "id": "EFA-cargo-smoke",
+      "question": "Which detector arrangement is specified for the A321 main deck cargo compartment?",
+      "topics": [
+        "cargo-smoke"
+      ],
+      "options": [
+        "26 detectors in a dual loop",
+        "32 detectors in a dual loop",
+        "32 detectors in a single loop",
+        "16 detectors in a single loop"
+      ],
+      "answer": 1,
+      "explanation": "The A321 entry specifies 32 detectors and two loops. Check the aircraft-specific line.",
+      "manual": "FCOM",
+      "pages": [
+        1435
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 1435 · Cargo smoke detection and fire extinguishing",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 1435
+      }
+    },
+    {
+      "id": "EFA-diversion",
+      "question": "Which FMGS data source is named for identifying diversion airports over oceanic or desert areas?",
+      "topics": [
+        "diversion"
+      ],
+      "options": [
+        "RAD NAV",
+        "CLOSEST AIRPORTS",
+        "IDENT",
+        "IRS MONITOR"
+      ],
+      "answer": 1,
+      "explanation": "The procedure discusses preselected airports and the closest airports data. Suitability needs a separate assessment.",
+      "manual": "FCOM",
+      "pages": [
+        576
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 576 · Planning and managing a diversion",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 576
+      }
+    },
+    {
+      "id": "EFA-edto",
+      "question": "Which change is explicitly a diversion decision consideration before the ETOPS entry point?",
+      "topics": [
+        "edto"
+      ],
+      "options": [
+        "Diversion weather below applicable en-route minima",
+        "A new cabin temperature selection",
+        "A routine frequency change",
+        "A display brightness adjustment"
+      ],
+      "answer": 0,
+      "explanation": "The extended-range decision criteria include weather and suitability of diversion airports.",
+      "manual": "FCOM",
+      "pages": [
+        4059
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 4059 · Extended Diversion Time Operation (EDTO)",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 4059
+      }
+    },
+    {
+      "id": "EFA-metric-altimetry",
+      "question": "Which reference supports the Chinese flight level allocation scheme?",
+      "topics": [
+        "metric-altimetry"
+      ],
+      "options": [
+        "Aircraft loading chart",
+        "Cruise wind chart",
+        "Cold temperature chart",
+        "China Metric Airspace Conversion Chart"
+      ],
+      "answer": 3,
+      "explanation": "Section 21.55.6 identifies the QRH and eQRH company chart, which provides feet in 100 ft units.",
+      "manual": "FAM",
+      "pages": [
+        474
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 474 · Metric altimetry (China operations)",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 474
+      }
+    },
+    {
+      "id": "EFA-volcanic-ash",
+      "question": "Why can an ash hazard extend well beyond the volcano itself?",
+      "topics": [
+        "volcanic-ash"
+      ],
+      "options": [
+        "Ash remains inside the crater",
+        "Dust only forms on the ground",
+        "Dust can spread hundreds of miles",
+        "The hazard is confined to the summit"
+      ],
+      "answer": 2,
+      "explanation": "The encounter guidance describes the potential for long-range dispersal.",
+      "manual": "FCTM",
+      "pages": [
+        487
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 487 · Volcanic ash — interpreting reports and procedures",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 487
+      }
+    },
+    {
+      "id": "EFA-descent-planning",
+      "question": "Which MCDU pages are assigned to the PF in the descent monitoring entry?",
+      "topics": [
+        "descent-planning"
+      ],
+      "options": [
+        "F-PLN only",
+        "IDENT and INIT",
+        "PROG and PERF DES",
+        "RAD NAV and DATA"
+      ],
+      "answer": 2,
+      "explanation": "The PF monitors the profile with PROG and PERF DES while the PM has F-PLN.",
+      "manual": "FCOM",
+      "pages": [
+        3721
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3721 · Descent planning (profile and gates)",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3721
+      }
+    },
+    {
+      "id": "EFA-cta-steps",
+      "question": "In descent clearance preparation, who sets the cleared altitude on the FCU?",
+      "topics": [
+        "cta-steps"
+      ],
+      "options": [
+        "PM",
+        "PF",
+        "Dispatcher",
+        "ATC remotely"
+      ],
+      "answer": 1,
+      "explanation": "The crew assignment distinguishes obtaining clearance from setting the cleared altitude. Charted CTA steps must be briefed separately.",
+      "manual": "FCOM",
+      "pages": [
+        3719
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3719 · CTA steps",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3719
+      }
+    },
+    {
+      "id": "EFA-terrain-awareness",
+      "question": "What navigation accuracy indication rules out use of TERR ON ND in this entry?",
+      "topics": [
+        "terrain-awareness"
+      ],
+      "options": [
+        "LOW",
+        "HIGH",
+        "A normal accuracy indication",
+        "A selected range of 40 NM"
+      ],
+      "answer": 0,
+      "explanation": "The terrain display guidance specifically excludes low navigation accuracy.",
+      "manual": "FCOM",
+      "pages": [
+        3723
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3723 · Terrain awareness (CFIT)",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3723
+      }
+    },
+    {
+      "id": "EFA-constraints",
+      "question": "For VH-XF4 in DES with NAV engaged, which flight plan constraints does this entry describe?",
+      "topics": [
+        "constraints"
+      ],
+      "options": [
+        "Only altitude",
+        "Only speed",
+        "Neither",
+        "Both altitude and speed"
+      ],
+      "answer": 3,
+      "explanation": "The cited VH-XF4 paragraph includes both types. Do not assume the same effectivity for other aircraft.",
+      "manual": "FCOM",
+      "pages": [
+        4011
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 4011 · Managing constraints",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "VH-XF4"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 4011
+      }
+    },
+    {
+      "id": "EFA-qnh",
+      "question": "Approaching transition level with altitude clearance, what is cross-checked after setting QNH?",
+      "topics": [
+        "qnh"
+      ],
+      "options": [
+        "Only the standby setting",
+        "Only the FCU window",
+        "Only the arrival ATIS code",
+        "Settings and altitude indications"
+      ],
+      "answer": 3,
+      "explanation": "The entry calls for comparison of barometric settings and indicated altitudes.",
+      "manual": "FCOM",
+      "pages": [
+        3723
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3723 · QNH verification",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3723
+      }
+    },
+    {
+      "id": "EFA-minimum-altitudes",
+      "question": "Which minimum-altitude information belongs under Terrain in the arrival briefing?",
+      "topics": [
+        "minimum-altitudes"
+      ],
+      "options": [
+        "Only the cruise flight level",
+        "The departure runway length",
+        "Relevant MSAs",
+        "Only the transition level"
+      ],
+      "answer": 2,
+      "explanation": "Section 21.27.6 places relevant MSAs in the terrain review.",
+      "manual": "FAM",
+      "pages": [
+        450
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 450 · Minimum altitudes and safety heights",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 450
+      }
+    },
+    {
+      "id": "EFA-noncontrolled",
+      "question": "How many pilots must maintain a constant lookout during non-controlled airport operations?",
+      "topics": [
+        "noncontrolled"
+      ],
+      "options": [
+        "None if the autopilot is engaged",
+        "At least one",
+        "Only an observer",
+        "None when monitoring CTAF"
+      ],
+      "answer": 1,
+      "explanation": "The company guidance maintains a dedicated visual lookout due to the absence of positive ATC separation.",
+      "manual": "FAM",
+      "pages": [
+        480
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 480 · Non-controlled aerodrome procedures",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 480
+      }
+    },
+    {
+      "id": "EFA-high-wind-descent",
+      "question": "When does the descent preparation entry call for descent winds to be entered?",
+      "topics": [
+        "high-wind-descent"
+      ],
+      "options": [
+        "Before top of descent",
+        "Only after descent begins",
+        "On final approach",
+        "Only after landing"
+      ],
+      "answer": 0,
+      "explanation": "The DES WIND page is part of preparation. Wind accuracy affects the calculated profile.",
+      "manual": "FCOM",
+      "pages": [
+        3715
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3715 · Descending out of high winds",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3715
+      }
+    },
+    {
+      "id": "EFA-holding",
+      "question": "What is the purpose of the FCTM suggestion to reduce cruise speed with ATC clearance when holding is anticipated?",
+      "topics": [
+        "holding"
+      ],
+      "options": [
+        "Minimise the holding requirement",
+        "Increase fuel burn",
+        "Cancel the arrival clearance",
+        "Increase the holding leg time"
+      ],
+      "answer": 0,
+      "explanation": "Reducing speed en route can absorb delay before reaching the hold.",
+      "manual": "FCTM",
+      "pages": [
+        287
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 287 · Holding — strategies for fuel conservation",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 287
+      }
+    },
+    {
+      "id": "EFA-approach-briefing",
+      "question": "Which missed approach details does the chart portion of the arrival briefing emphasise?",
+      "topics": [
+        "approach-briefing"
+      ],
+      "options": [
+        "The entire alternate route",
+        "Only the hold duration",
+        "Parking stand and taxi route",
+        "Initial tracking and altitude"
+      ],
+      "answer": 3,
+      "explanation": "Section 21.27.6 calls for the initial missed approach items.",
+      "manual": "FAM",
+      "pages": [
+        450
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 450 · Approach preparation and CTWO+ briefing",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 450
+      }
+    },
+    {
+      "id": "EFA-discontinued-approach",
+      "question": "What altitude comparison defines the discontinued approach technique in this section?",
+      "topics": [
+        "discontinued-approach"
+      ],
+      "options": [
+        "Below the selected FCU altitude",
+        "Below decision height only",
+        "At or above the selected FCU altitude",
+        "Below runway elevation"
+      ],
+      "answer": 2,
+      "explanation": "The definition refers to aircraft altitude against the selected FCU altitude. Review all remaining conditions before applying the technique.",
+      "manual": "FCTM",
+      "pages": [
+        290
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 290 · Discontinued approach",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 290
+      }
+    },
+    {
+      "id": "EFA-glideslope-above",
+      "question": "What must already be established for the cited glide slope interception from above technique?",
+      "topics": [
+        "glideslope-above"
+      ],
+      "options": [
+        "Visual circuit downwind",
+        "Localizer tracking",
+        "Departure tracking",
+        "An en-route hold"
+      ],
+      "answer": 1,
+      "explanation": "The technique is conditional on being established on the localizer.",
+      "manual": "FCTM",
+      "pages": [
+        298
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 298 · Glideslope interception from above",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 298
+      }
+    },
+    {
+      "id": "EFA-lahso",
+      "question": "Where does the FAM say LAHSO landing distance available is published when available?",
+      "topics": [
+        "lahso"
+      ],
+      "options": [
+        "The load sheet",
+        "Jeppesen airport charts",
+        "The deferred defect list",
+        "The takeoff data card"
+      ],
+      "answer": 1,
+      "explanation": "Section 21.78.7 directs crews to the airport charts for the available distance.",
+      "manual": "FAM",
+      "pages": [
+        508
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 508 · LAHSO",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 508
+      }
+    },
+    {
+      "id": "EFA-windshear",
+      "question": "What does the FCTM definition of windshear include?",
+      "topics": [
+        "windshear"
+      ],
+      "options": [
+        "Rapid change of wind speed or direction or both over a short distance",
+        "Only changes in wind direction",
+        "Only sustained constant wind",
+        "Only vertical temperature changes"
+      ],
+      "answer": 0,
+      "explanation": "The definition covers either wind component changing sharply across a short distance.",
+      "manual": "FCTM",
+      "pages": [
+        363
+      ],
+      "ref": "FCTM · 25 September 2026 · PDF p. 363 · Windshear",
+      "sourceHash": "1aac2e1a7bf6c9a7703f51b7bbe2ab3997ba4f29ffb36e8306167ebc702ba5aa",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "25 September 2026",
+        "page": 363
+      }
+    },
+    {
+      "id": "EFA-raise",
+      "question": "When should use of R.A.I.S.E already have started according to the monitoring section?",
+      "topics": [
+        "raise"
+      ],
+      "options": [
+        "Only once a deviation is confirmed",
+        "Only at the end of the flight",
+        "Only after a formal report",
+        "Before a deviation occurs"
+      ],
+      "answer": 3,
+      "explanation": "The model supports early communication about concerns, including unresolved discrepancies.",
+      "manual": "FAM",
+      "pages": [
+        425
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 425 · Qantas support language (R.A.I.S.E)",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 425
+      }
+    },
+    {
+      "id": "EFA-company-departures",
+      "question": "What FMS routing check accompanies individual review of the CDP and SID?",
+      "topics": [
+        "company-departures"
+      ],
+      "options": [
+        "Only lateral track is checked",
+        "Only altitude constraints are checked",
+        "Both pilots check lateral and vertical accuracy against the published procedure",
+        "Only the PF checks the route"
+      ],
+      "answer": 2,
+      "explanation": "The briefing section requires both dimensions to be checked by both pilots. Use the current airport-specific departure procedure for practice.",
+      "manual": "FAM",
+      "pages": [
+        447
+      ],
+      "ref": "FAM · 15 June 2026 (30.4) · PDF p. 447 · Company Departure Procedures (CDP) — practical application",
+      "sourceHash": "e1e6d11a00fdb7a4617f63f4211cdb7a1a03e5f3030880af0ff3a29019754a1f",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "15 June 2026 (30.4)",
+        "page": 447
+      }
+    },
+    {
+      "id": "EFA-two-dimensional-approach",
+      "question": "Which example does Approach General list under localizer guidance without a glide slope signal?",
+      "topics": [
+        "two-dimensional-approach"
+      ],
+      "options": [
+        "ILS with glide slope",
+        "GLS",
+        "LOC ONLY",
+        "MLS with glidepath"
+      ],
+      "answer": 2,
+      "explanation": "The LOC-only example is listed in the group without a G/S signal. Review the applicable 2D technique separately.",
+      "manual": "FCOM",
+      "pages": [
+        3727
+      ],
+      "ref": "FCOM · 1 May 2026 · PDF p. 3727 · 2D approach",
+      "sourceHash": "22aa14fe0af798922024bb80c7d524ef56080e08bf036661869123ffe5a88c87",
+      "applicability": [
+        "A321P2F · check page effectivity"
+      ],
+      "evidence": {
+        "kind": "manual",
+        "revision": "1 May 2026",
+        "page": 3727
       }
     }
   ]

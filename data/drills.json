@@ -400,5 +400,101 @@
         "page": 3806
       }
     ]
+  },
+  {
+    "id": "taxi",
+    "title": "Taxi · all engines at departure",
+    "pattern": 3683,
+    "scope": "Opening selections in printed order. Runway crossing, other lights, brake tests and conditional actions are omitted.",
+    "steps": [
+      {
+        "label": "TAXI clearance",
+        "target": "OBTAIN",
+        "role": "PM",
+        "page": 3681
+      },
+      {
+        "label": "NOSE sw",
+        "target": "TAXI",
+        "role": "PF",
+        "page": 3681
+      },
+      {
+        "label": "PARK BRK handle",
+        "target": "OFF",
+        "role": "PF",
+        "page": 3681
+      },
+      {
+        "label": "BRAKES PRESSURE",
+        "target": "CHECK AT ZERO",
+        "role": "PF",
+        "page": 3681
+      }
+    ]
+  },
+  {
+    "id": "line-up",
+    "title": "Line-up · clearance and checks",
+    "pattern": 3689,
+    "scope": "Three selected clearance and verification entries. Review the intervening TCAS configuration in the procedure.",
+    "steps": [
+      {
+        "label": "LINE-UP CLEARANCE",
+        "target": "OBTAIN",
+        "role": "PM",
+        "page": 3690
+      },
+      {
+        "label": "TAKEOFF RUNWAY",
+        "target": "CONFIRM",
+        "role": "BOTH",
+        "page": 3690
+      },
+      {
+        "label": "APPROACH PATH",
+        "target": "CLEAR OF TRAFFIC",
+        "role": "PF-PM",
+        "page": 3690
+      }
+    ]
+  },
+  {
+    "id": "go-around",
+    "title": "Go-around with FD · crew coordination",
+    "pattern": 3788,
+    "scope": "Report the printed order of these selected callouts and checks only. Initial actions may be simultaneous. See the full procedure for thrust, rotation, conditions and subsequent actions.",
+    "steps": [
+      {
+        "label": "GO AROUND",
+        "target": "ANNOUNCE",
+        "role": "PF",
+        "page": 3787
+      },
+      {
+        "label": "FLIGHT PARAMETERS",
+        "target": "MONITOR",
+        "role": "PM",
+        "page": 3787
+      },
+      {
+        "label": "FLAPS",
+        "target": "RETRACT ONE STEP",
+        "role": "PM",
+        "page": 3787
+      },
+      {
+        "label": "FMA",
+        "target": "CHECK/ANNOUNCE",
+        "role": "PF",
+        "page": 3787
+      },
+      {
+        "label": "POSITIVE CLIMB",
+        "target": "ANNOUNCE",
+        "role": "PM",
+        "page": 3787
+      }
+    ]
   }
 ]

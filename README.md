@@ -12,18 +12,26 @@ Existing flight-study progress on the same browser origin imports once if its so
 
 A personal study site built around the supplied FCOM, FCTM and QRH, FCOM and QRH effective 1 May 2026; FCTM effective 25 September 2026. This is not an official Qantas training product or an operational checklist.
 
+## Study desk and maintenance
+
+Home resumes a lesson, shows manual storage status and provides local JSON backup and restore. Keep backups private. Results are separate by activity. Review uses shared question IDs and does not add exam points. Flight combines guided study, phases, flow practice and the normal procedure index. Practice includes the stage checklist, supervised source review, memory recall and scenarios. Reference brings manuals, abnormal lookup, systems and freighter topics together.
+
+Roster stores two bid periods. Today uses the device date and includes a prior night duty ending today. The importer accepts the local-time webCIS text layout only. Check all dates and times against webCIS.
+
+Edit index.html and run node generate-aliases.js before committing. This refreshes three identical compatibility entry points. The legacy full-flight JSON remains available by URL only. The active data are in flight-study-data.js. Bump related cache identifiers and asset versions together.
+
 ## Study content
 
 - **Full flight** adds a combined FCOM and company SOP reading sequence, with a recall practice mode and separate local progress. The integrated content and quiz are included; the original PDFs can optionally be loaded in the Manual library.
 - The preparation checkpoint follows the user-requested order: complete the FAM 21.27.1 items before the Cockpit Preparation Checklist. The authorized study text and diagrams are included; original manual PDFs remain private.
 
-- EFA340 line training quiz: 111 multiple-choice questions with automatic marking, source explanations, Learn/Exam modes, 5/10/25/all-question runs, filtered topic practice and retrying missed questions. The bank reuses the existing 80 limitations questions unchanged and adds 31 questions transformed from the existing source-linked flow drills. Progress is separate from the limitations quiz and earlier self-ratings. Incomplete exams do not award a score or question progress.
-- All 74 visible checklist rows and their sub-bullets remain represented. Selected material in 29 applicable topics has quiz questions; 42 remain reading-only until a supported answer key is available. Three A330-only rows remain visible outside practice. Earlier written notes are preserved read-only. See DISCUSSION_COVERAGE.md for the row-by-row audit and source limitations.
+- EFA340 line training quiz: 152 multiple-choice questions with automatic marking, source explanations, Learn/Exam modes, 5/10/25/all-question runs, filtered topic practice and retrying missed questions. The bank reuses the existing 80 limitations questions unchanged and adds 31 questions from flow drills and 41 targeted manual questions. Progress is separate from the limitations quiz and earlier self-ratings. Incomplete exams do not award a score or question progress.
+- All 74 visible checklist rows and their sub-bullets remain represented. Selected material in 70 applicable topics has quiz questions. Working at heights is discussion-only pending the relevant ramp safety source. Three A330-only rows remain visible outside practice. Earlier written notes are preserved read-only. See DISCUSSION_COVERAGE.md for the row-by-row audit and source limitations.
 
-- A clear study desk with flows, normal/abnormal procedures and limitations practice; a direct 10-question Learn session; private manual status; aircraft systems; progress and a last-opened study shortcut.
+- A clear study desk with flows, normal/abnormal procedures and limitations practice; a direct 10-question Learn session; private manual status; aircraft systems; progress and resume at the last lesson.
 
 - 11 original FCOM flow-pattern pages, rendered privately from the local PDF.
-- 8 selected sequence drills with 55 source-linked steps. Guided study and order-sensitive recall. Conditions and printed PF/PM/CM1/CM2 roles are retained. These are selected subsets, not a claim of complete cockpit simulation.
+- 11 selected sequence drills with 67 source-linked steps. Guided study and order-sensitive recall. Conditions and printed PF/PM/CM1/CM2 roles are retained. These are selected subsets, not a claim of complete cockpit simulation.
 - Normal SOPs, supplementary and systems-related procedures; FCTM techniques; the QRH normal checklist.
 - Abnormal procedure indexes and 8 source-linked scenario study prompts. Scenario prompts are self-assessed and do not invent or grade emergency actions.
 - 80 source-reviewed limitations questions (fuel temperature and flap speed questions excluded), with Learn, Exam, flashcard, weak-question and local progress modes. Exact PDF pages, source hash, section and applicability accompany each question. Only a completed exam updates scored mastery.

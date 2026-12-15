@@ -4,12 +4,12 @@ const FlightQuiz=(()=>{
  const $=id=>document.getElementById(id),e=x=>env.esc(x),saved=()=>env.state().quiz;
  const labels={sop:'Company SOPs',procedure:'FCOM procedures',role:'Crew duties'};
  function init(context,metadata,review){
-  env=context;if(FAMQuizData.sourceHash!==metadata.sourceSet.FAM)throw Error('FAM quiz source does not match the supplied manual.');data={...metadata,quiz:FAMQuizData};renderSource=review;
+  run=null;env=context;if(FAMQuizData.sourceHash!==metadata.sourceSet.FAM)throw Error('FAM quiz source does not match the supplied manual.');data={...metadata,quiz:FAMQuizData};renderSource=review;
   const sourceStamp=JSON.stringify(data.sourceSet);
   if(!saved()||saved().revision!==data.quiz.revision||saved().sourceStamp!==sourceStamp)env.state().quiz={revision:data.quiz.revision,sourceStamp,marks:{},prefs:{phase:'all',kind:'all',section:'all',count:10,missed:false},lastResult:null};
   saved().marks||={};saved().prefs||={phase:'all',kind:'all',section:'all',count:10,missed:false};run=null;
  }
- function open(){history.replaceState(null,'','#flight/quiz');if(run){env.state().pfSeat=run.pfSeat;env.persist();renderQuestion();}else setup();}
+ function open(){activeNav('practice');history.replaceState(null,'','#flight/quiz');if(run){env.state().pfSeat=run.pfSeat;env.persist();renderQuestion();}else setup();}
  function header(description){return env.header('FAM 21.26.2 + 21.27','SOP quiz',description)+`<div class="quiz-nav"><button id="quizStudy">← Back to guided study</button></div>`;}
  function studyButton(){ $('quizStudy').onclick=()=>{const last=env.state().last;FullFlight.render(['flight',last?.phase,last?.step]);}; }
  function setup(){
@@ -22,7 +22,7 @@ const FlightQuiz=(()=>{
   <button id="quizStart" class="primary">Start quiz</button><p class="hint">Questions and choices are shuffled. Answers use the supplied FAM revision 30.4 (15 June 2026). Scores are practice results, not a qualification.</p>
   ${last?`<p class="quiz-last">Last completed quiz: <strong>${last.correct} / ${last.total} (${last.percent}%)</strong></p>`:''}${Object.keys(saved().marks).length?'<details class="quiz-reset"><summary>Clear quiz results</summary><p>Clear saved quiz answers and scores on this device? Guided study progress is kept.</p><button id="quizClear">Clear my quiz results</button></details>':''}</section>`;
   studyButton();
-  if($('quizClear'))$('quizClear').onclick=()=>{saved().marks={};saved().lastResult=null;saved().prefs.missed=false;env.persist();setup();};
+  if($('quizClear'))$('quizClear').onclick=()=>{for(const id of Object.keys(saved().marks))track(id,true);saved().marks={};saved().lastResult=null;saved().prefs.missed=false;env.persist();setup();};
   for(const id of ['quizSection','quizCount','quizMissed'])$(id).onchange=updateSetup;
   $('quizStart').onclick=()=>{updateSetup();run=FlightQuizCore.start(data.quiz.questions,saved().prefs,env.state().pfSeat,saved().marks);if(run.items.length)renderQuestion();else run=null;};updateSetup();
  }
@@ -31,7 +31,7 @@ const FlightQuiz=(()=>{
   const n=FlightQuizCore.pool(data.quiz.questions,saved().prefs,saved().marks).length;
   $('quizPool').textContent=n?`${n} matching questions · this quiz will use ${Math.min(n,saved().prefs.count)}.`:'No questions match these choices. Choose another section or turn off missed-only practice.';$('quizStart').disabled=!n;env.persist();
  }
- function source(q){return `<div class="quiz-refs">${q.refs.map(r=>`<span class="tag">${e(r)}</span>`).join('')}</div><details class="quiz-source"><summary>Read this FAM section here</summary>${renderSource(q.phase,q.lesson,q.section)}</details>`;}
+ function source(q){return `${lessonLink(q)}<div class="quiz-refs">${q.refs.map(r=>`<span class="tag">${e(r)}</span>`).join('')}</div><details class="quiz-source"><summary>Read this FAM section here</summary>${renderSource(q.phase,q.lesson,q.section)}</details>`;}
  function roleNote(q){
   const crew=q.role||q.answerCrew;if(!crew)return '';
   const r=StudyFlow.crewRole(crew,run.pfSeat);return `<p><strong>${e(r.label)}</strong> · ${e(r.detail)}${crew.type==='context'?`<br>${e(crew.basis)}`:''}</p>`;
@@ -47,9 +47,9 @@ const FlightQuiz=(()=>{
   studyButton();$('quizSetup').onclick=()=>{run=null;setup();};
   document.querySelectorAll('[data-quiz-choice]').forEach(b=>b.onclick=()=>answer(+b.dataset.quizChoice));
   if($('quizUnsure'))$('quizUnsure').onclick=()=>answer(null);
-  if($('quizNext'))$('quizNext').onclick=()=>{if(FlightQuizCore.advance(run)){if(FlightQuizCore.complete(run)){saved().lastResult=FlightQuizCore.result(run);env.persist();}renderQuestion();$('quizPrompt')?.focus();}};
+  if($('quizNext'))$('quizNext').onclick=()=>{if(FlightQuizCore.advance(run)){if(FlightQuizCore.complete(run)){saved().lastResult=FlightQuizCore.result(run);logRun("SOP quiz",saved().lastResult.correct,saved().lastResult.total);env.persist();}renderQuestion();$('quizPrompt')?.focus();}};
  }
- function answer(value){const a=FlightQuizCore.answer(run,value);if(!a)return;FlightQuizCore.record(saved().marks,a);env.persist();renderQuestion();}
+ function answer(value){const a=FlightQuizCore.answer(run,value);if(!a)return;FlightQuizCore.record(saved().marks,a);track(a.id,a.correct);env.persist();renderQuestion();}
  function results(){
   const r=FlightQuizCore.result(run);if(!r)return;
   const missed=run.items.filter(q=>r.missed.includes(q.id));

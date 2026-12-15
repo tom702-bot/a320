@@ -3,11 +3,11 @@ const assert=require('node:assert/strict');
 const core=require('./line-quiz-core.js'),limitations=require('./data/questions.json'),content=require('./data/line-quiz.json');
 const topics=require('./data/discussions.json').items,drills=require('./data/drills.json'),manuals=require('./data/manuals.json');
 const bank=core.bank(limitations,content),applicable=topics.filter(t=>t.aircraft==='A321P2F');
-assert.equal(bank.length,111);assert.equal(content.questions.length,31);
-assert.equal(new Set(bank.map(q=>q.id)).size,111);
-assert.equal(new Set(bank.map(q=>q.question)).size,111);
-assert.equal(new Set(bank.flatMap(q=>q.topics)).size,29);
-assert.equal(applicable.filter(t=>!bank.some(q=>q.topics.includes(t.id))).length,42);
+assert.equal(bank.length,152);assert.equal(content.questions.length,72);
+assert.equal(new Set(bank.map(q=>q.id)).size,152);
+assert.equal(new Set(bank.map(q=>q.question)).size,152);
+assert.equal(new Set(bank.flatMap(q=>q.topics)).size,70);
+assert.equal(applicable.filter(t=>!bank.some(q=>q.topics.includes(t.id))).length,1);
 assert.deepEqual(Object.keys(content.limitationsTopics).sort(),limitations.map(q=>q.id).sort());
 for(const q of limitations){const reused=bank.find(x=>x.id===q.id),{topics:ids,...original}=reused;assert.deepEqual(original,q,'Existing source-reviewed content must be reused unchanged');assert(ids.length);}
 for(const q of bank){
@@ -17,6 +17,12 @@ for(const q of bank){
   assert.equal(q.sourceHash,manuals[q.manual].sha256,q.id+' edition');
 }
 for(const q of content.questions){
+  if(q.evidence.kind==='manual'){
+    assert.equal(q.evidence.revision,manuals[q.manual].revision);
+    assert.deepEqual(q.pages,[q.evidence.page]);
+    assert(q.pages[0]>0&&q.pages[0]<=manuals[q.manual].pages);
+    continue;
+  }
   assert.equal(q.evidence.kind,'drill');const d=drills.find(d=>d.id===q.evidence.id);assert(d,q.id+' drill provenance');
   assert(q.evidence.steps.length,q.id);assert(q.evidence.steps.every(i=>Number.isInteger(i)&&d.steps[i]),q.id+' step provenance');
   const pages=new Set(q.evidence.steps.flatMap(i=>d.steps[i].pages||[d.steps[i].page]));
@@ -24,7 +30,7 @@ for(const q of content.questions){
   if(q.evidence.includesScope)assert(d.scope);
 }
 // Overlapping topic assignments must not produce duplicate questions in a run.
-const selected=core.select(bank,applicable.map(t=>t.id),{});assert.equal(selected.length,111);
+const selected=core.select(bank,applicable.map(t=>t.id),{});assert.equal(selected.length,152);
 assert.equal(core.select(bank,topics.filter(t=>t.aircraft==='A330 only').map(t=>t.id),{}).length,0);
 const q=bank[0],q2=bank[1],wrong=(q.answer+1)%4,progress={};
 // Answer IDs survive display reordering, and repeated input cannot earn extra credit.
@@ -49,4 +55,4 @@ assert.equal(core.score(exam).percent,50);assert.equal(examProgress[q.id].seen,1
 assert(!core.commitExam(exam,examProgress));assert.equal(examProgress[q.id].seen,1);assert(!core.answer(exam,q2.answer));
 assert(!core.commitExam(core.create([],'exam'),{}));assert(!core.commitExam(run,{}));
 assert.equal(core.score(core.create([q])).percent,null);
-console.log('Passed: 111 sourced questions, 29 selected topic mappings, 42 reading-only topics, drill provenance, stable answers, missed review, streaks and complete-exam-only scoring.');
+console.log('Passed: 152 sourced questions, 70 selected topic mappings, 1 reading-only topic, drill provenance, stable answers, missed review, streaks and complete-exam-only scoring.');

@@ -45,18 +45,22 @@ sup{font-size:.7em}
 .today{box-shadow:0 0 0 2px #008568}
 footer{padding:12px 0 calc(24px + env(safe-area-inset-bottom))}
 @media(max-width:390px){main{padding:10px}summary{gap:4px;padding:12px 9px}.leg{font-size:14px}.info{margin:0 9px}}
+#periods{width:100%;font:inherit;background:white;color:#10243c;padding:12px;border-radius:10px;border:1px solid #bfccd7;margin-top:6px}
+#issued{color:#76f0d9;font-size:1rem;font-weight:650}
+#picker{display:block;margin:14px 0;font-size:.9rem;font-weight:600}
+#tabs button{font-size:.86rem}
 </style>
 </head>
 <body><noscript>Enable JavaScript to unlock the trainer.</noscript><template id="study-content">
 <header><div class="wrap">
 <nav><a href="./index.html#home">‹ A321P2F Trainer</a><span id="status" role="status">Checking…</span><button type="button" data-lock style="font:600 14px system-ui;cursor:pointer;background:#f2f5f8;border:1px solid #ccd4dd;color:#16293b;padding:9px 14px;border-radius:9px;min-height:40px">Lock</button></nav>
-<h1 id="title">My roster</h1><p id="sub">Qantas · Flight crew</p>
+<h1 id="title">My roster</h1><p id="sub">Qantas · Flight crew</p><p id="issued"></p>
 </div></header>
 <main>
 <div class="controls"><input id="file" type="file" accept=".txt,text/plain"><button id="upload">Import roster</button><button id="remove" hidden>Delete roster</button></div>
 <p id="message" role="alert"></p>
 <section class="empty" id="intro"><h2>Open a webCIS roster</h2><p>Choose the local-time <b>.txt</b> export from Files. Include the duty summary and all pattern pages.</p><p>Once you see <b>Ready offline</b>, you can reopen this page and import files even in flight mode.</p></section>
-<div id="tabs" hidden><button id="all">Full roster</button><button id="next">Upcoming</button></div>
+<label id="picker" hidden>Saved bid periods<select id="periods"></select></label><div id="tabs" hidden><button id="today">Today</button><button id="all">Full roster</button><button id="next">Upcoming</button></div>
 <div id="content"></div>
 <footer><p id="legend" hidden>Green times show sign-on. +1 means the next day. P = positioning, T = training. Tap a duty for details.</p>
 <p>Saved in this browser only. Clearing site data removes your roster. Check webCIS for changes before duty.</p></footer>
@@ -69,29 +73,44 @@ const fmt=(ms,opts={day:'numeric',month:'short'})=>new Date(ms).toLocaleDateStri
 const date=ms=>fmt(ms,{weekday:'short',day:'numeric',month:'short'});
 const clock=t=>escapeText(t.slice(0,2)+':'+t.slice(2));
 const escapeText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let data, upcoming=false;
+let data, periods=[], view='all';
+function preferred(){
+  return periods.find(p=>p.start<=today()&&today()<=p.end)||periods.find(p=>p.start>today())||periods.at(-1);
+}
+function savePeriods(next){
+  // Upgrade the original single-record key on the first successful edit.
+  if(next.length)localStorage.setItem(key,JSON.stringify({version:2,periods:next}));
+  else localStorage.removeItem(key);
+  periods=next;
+}
+function periodName(p){
+  const label=p.start<=today()&&today()<=p.end?'Current':p.start>today()?'Upcoming':'Previous';
+  return label+' · '+fmt(p.start)+' – '+fmt(p.end,{day:'numeric',month:'short',year:'numeric'})+(p.bid?' · BP '+p.bid:'');
+}
 function today(){
   const now=new Date();
   return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 }
 function show(){
   const current=today();
-  for(const id of ['remove','tabs','legend']) el(id).hidden=!data;
+  for(const id of ['remove','tabs','legend','picker']) el(id).hidden=!data;
   el('intro').hidden=!!data;
-  el('upload').textContent=data?'Replace roster':'Import roster';
+  el('upload').textContent=data?'Import another roster':'Import roster';
   el('title').textContent=data?fmt(data.start)+' – '+fmt(data.end,{day:'numeric',month:'short',year:'numeric'}):'My roster';
-  el('sub').textContent=data?[data.bid&&'BP '+data.bid,'Local times',data.issued&&'Issued '+data.issued].filter(Boolean).join(' · '):'Qantas · Flight crew';
+  el('sub').textContent=data?[data.bid&&'BP '+data.bid,'Local times'].filter(Boolean).join(' · '):'Qantas · Flight crew';
+  el('issued').textContent=data?.issued?'Issued '+data.issued.replace(/(\d\d)(\d\d)$/,'$1:$2'):'';
+  el('periods').replaceChildren(...periods.map((p,i)=>new Option(periodName(p),i,false,p===data)));
+  el('remove').textContent='Delete selected';
   el('content').replaceChildren();
   if(!data)return;
-  el('all').setAttribute('aria-pressed',!upcoming);
-  el('next').setAttribute('aria-pressed',upcoming);
-  let html='';
-  if(!upcoming){
+  for(const id of ['all','today','next'])el(id).setAttribute('aria-pressed',id===view);
+  let html=view!=='all'&&periods.length>1?'<p class="meta">Across both saved periods · device date</p>':'';
+  if(view==='all'){
     const totals=[['Duty',data.duty],['Credit',data.credit],['TAFB',data.tafb],['Days off',data.rows.filter(r=>r.off).length]];
     html='<div class="stats">'+totals.filter(([,v])=>v!=null).map(([k,v])=>'<div><small>'+k+'</small><b>'+escapeText(v)+'</b></div>').join('')+'</div>';
   }
-  const rows=data.rows.filter(r=>!upcoming||r.date>=current||(r.date===current-day&&r.out<r.on));
-  if(!rows.length)html+='<p class="empty">No upcoming entries in this roster.</p>';
+  const rows=(view==='all'?data.rows:periods.flatMap(p=>p.rows)).filter(r=>view==='all'||(view==='today'?r.date===current:r.date>=current)||(r.date===current-day&&r.out<r.on));
+  if(!rows.length)html+='<p class="empty">'+(view==='today'?'No duty or day off recorded for today.':'No upcoming entries in your saved periods.')+'</p>';
   let previous='';
   for(let i=0;i<rows.length;i++){
     const r=rows[i];
@@ -105,7 +124,7 @@ function show(){
     previous=r.pattern;
     const route=r.legs.length?[r.legs[0].from,...r.legs.map(l=>l.to)].join(' → '):r.name;
     const plus='<sup>+1</sup>';
-    html+='<details '+(upcoming||r.date===current?'open ':'')+(r.date===current?'class="today"':'')+'><summary><div><b>'+date(r.date)+'</b><small>'+escapeText(route)+'</small></div>';
+    html+='<details '+(view!=='all'||r.date===current?'open ':'')+(r.date===current?'class="today"':'')+'><summary><div><b>'+date(r.date)+'</b><small>'+escapeText(route)+'</small></div>';
     if(r.on)html+='<b class="times"><span>'+clock(r.on)+'</span> – '+clock(r.out)+(r.out<r.on?plus:'')+'</b>';
     html+='</summary><div class="info">';
     r.legs.forEach((leg,j)=>{
@@ -125,20 +144,33 @@ el('file').onchange=async e=>{
     if(file.size>2000000)throw Error('Choose a webCIS text export under 2 MB.');
     const source=await file.text();
     const parsed=parseRoster(source);
-    if(data&&!confirm('Replace the saved roster with '+date(parsed.start)+' – '+date(parsed.end)+'?'))return;
-    localStorage.setItem(key,JSON.stringify(parsed));
-    data=parsed;upcoming=false;show();
+    const overlap=periods.find(p=>p.start<=parsed.end&&p.end>=parsed.start);
+    if(overlap&&(overlap.start!==parsed.start||overlap.end!==parsed.end))throw Error('These dates overlap another saved period. Check the bid dates.');
+    if(overlap&&!confirm('Replace '+periodName(overlap)+' with the export issued '+(parsed.issued||'at an unknown time')+'?'))return;
+    const next=periods.filter(p=>p!==overlap);
+    if(next.length>=2){
+      const previous=next.find(p=>p.end<today());
+      const drop=previous||next.find(p=>p!==data);
+      if(!confirm('Only two periods can be saved. Replace '+periodName(drop)+' with '+periodName(parsed)+'?'))return;
+      next.splice(next.indexOf(drop),1);
+    }
+    savePeriods([...next,parsed].sort((a,b)=>a.start-b.start));
+    data=parsed;view='all';show();
   }catch(err){el('message').textContent='Import failed. '+err.message;}
 };
 el('remove').onclick=()=>{
-  if(confirm('Delete the saved roster from this browser?')){
-    localStorage.removeItem(key);data=null;el('message').textContent='';show();
+  if(confirm('Delete '+periodName(data)+' from this browser?')){
+    try{savePeriods(periods.filter(p=>p!==data));data=preferred();view='all';el('message').textContent='';show();}
+    catch{el('message').textContent='Unable to update browser storage.';}
   }
 };
-el('all').onclick=()=>{upcoming=false;show()};
-el('next').onclick=()=>{upcoming=true;show()};
-try{const saved=localStorage.getItem(key);
-if(saved)data=JSON.parse(saved);show()}catch{el('message').textContent='Could not open saved data. Allow site storage and import again.'}
+el('periods').onchange=e=>{data=periods[+e.target.value];view='all';show()};
+for(const id of ['all','today','next'])el(id).onclick=()=>{
+ view=id;if(id!=='all')data=preferred();show();
+};
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');
+periods=saved?.version===2?saved.periods:saved?[saved]:[];
+data=preferred();show()}catch{el('message').textContent='Could not open saved data. Allow site storage and import again.'}
 async function offline(){
   try{
     await navigator.serviceWorker.register('./sw.js');

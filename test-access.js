@@ -11,11 +11,12 @@ const context={
  setTimeout:()=>0,clearTimeout(){},
  DiscussionStudy:{stats:()=>({questions:123,recalled:0})},
  FullFlight:{dispose(){}},
+ StudyFlow:require('./continuous-flight.js'),FAMQuizData:require('./fam-quiz-data.js'),metadata:require('./flight-study-data.js'),
  bank:JSON.parse(read('data/questions.json')),sourceManuals:JSON.parse(read('data/manuals.json')),
 };
 vm.createContext(context);
 vm.runInContext(source.slice(0,source.indexOf("document.addEventListener('click'")),context);
-vm.runInContext('manuals=sourceManuals;questions=bank;patterns=[];drills=[];privateManuals={status:()=>({ready:false})};',context);
+vm.runInContext('flightData=metadata;saved.fullFlight={read:{},practice:{}};manuals=sourceManuals;questions=bank;patterns=[];drills=[];privateManuals={status:()=>({ready:false})};',context);
 const run=s=>vm.runInContext(s,context);
 node('quizSubject').value='ALL';node('quizMode').value='learn';node('quizLength').value='10';
 run('route()');
