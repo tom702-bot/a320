@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10243c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>My roster · Qantas A321P2F Trainer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f7;color:#10243c;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#10243c;color:white;padding-top:env(safe-area-inset-top)}
+main,.wrap{max-width:680px;margin:auto;padding:16px}
+nav,.line,.controls,summary,.stats,.off{display:flex;justify-content:space-between;align-items:center;gap:8px}
+nav{font-size:.86rem}a{color:inherit;text-decoration:none;font-weight:650}
+#status{color:#76f0d9}h1{margin:20px 0 2px;letter-spacing:-.04em;line-height:1.2;font-size:clamp(25px,7vw,36px)}
+#sub{color:#cddbe8;font-size:.9rem;margin:6px 0 0}
+button{font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:0;background:white;color:#10243c;padding:9px 13px;border-radius:10px}
+#upload{background:#c9121b;color:white}#remove{color:#ae1019;background:none}
+.controls{flex-wrap:wrap}#file{display:none}
+#tabs{display:flex;background:#dce6ed;border-radius:12px;padding:4px;margin:15px 0}
+#tabs button{flex:1;padding:6px;background:none;font-size:.93rem}
+#tabs [aria-pressed=true]{background:white;box-shadow:0 1px 4px #1232}
+[hidden]{display:none!important}
+p{margin:9px 0}small,footer,.meta{color:#506277;font-size:.87rem}
+#message{color:#a10e16;font-weight:600}
+.empty,details,.off,.stats{border-radius:13px;background:white;margin:8px 0}
+.empty{padding:20px;margin-top:20px}.empty h2{margin:0;font-size:1.3rem}
+.off{background:#ccf2e5;color:#075943;padding:13px;font-weight:700}
+.stats{padding:13px;flex-wrap:wrap}.stats b{display:block;font-size:1.1rem}
+summary{padding:13px;cursor:pointer;list-style:none;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'⌄';font-size:18px;line-height:1}
+details[open] summary:after{transform:rotate(180deg)}
+summary small{display:block;margin-top:3px;font-weight:500}
+.times{margin-left:auto;font-size:clamp(15px,4.4vw,20px)}
+.times span{color:#006959}
+sup{font-size:.7em}
+.info{border-top:1px solid #e0e8ee;margin:0 13px;padding:8px 0}
+.leg{display:grid;grid-template-columns:1.05fr 1.55fr auto 1.55fr;align-items:center;gap:5px;padding:6px 0;font-size:clamp(14px,4vw,18px)}
+.leg div:last-child{text-align:right}.position{color:#745095}
+.meta{padding:5px 0;overflow-wrap:anywhere}
+.today{box-shadow:0 0 0 2px #008568}
+footer{padding:12px 0 calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:390px){main{padding:10px}summary{gap:4px;padding:12px 9px}.leg{font-size:14px}.info{margin:0 9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="./index.html#home">‹ A321P2F Trainer</a><span id="status" role="status">Checking offline access…</span></nav>
+<h1 id="title">My roster</h1><p id="sub">Qantas · Flight crew</p>
+</div></header>
+<main>
+<div class="controls"><input id="file" type="file" accept=".txt,text/plain"><button id="upload">Import roster</button><button id="remove" hidden>Delete roster</button></div>
+<p id="message" role="alert"></p>
+<section class="empty" id="intro"><h2>Open a webCIS roster</h2><p>Choose the local-time <b>.txt</b> export from Files. Include the duty summary and all pattern pages.</p><p>Once you see <b>Ready offline</b>, you can reopen this page and import files even in flight mode.</p></section>
+<div id="tabs" hidden><button id="all">Full roster</button><button id="next">Upcoming</button></div>
+<div id="content"></div>
+<footer><p id="legend" hidden>Green times show sign-on. +1 means the next day. P = positioning, T = training. Tap a duty for details.</p>
+<p>Saved in this browser only. Clearing site data removes your roster. Check webCIS for changes before duty.</p></footer>
+</main>
+<script src="roster.js?v=85"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), key='a320.webcis.v1', day=86400000;
+const fmt=(ms,opts={day:'numeric',month:'short'})=>new Date(ms).toLocaleDateString('en-AU',{...opts,timeZone:'UTC'});
+const date=ms=>fmt(ms,{weekday:'short',day:'numeric',month:'short'});
+const clock=t=>escapeText(t.slice(0,2)+':'+t.slice(2));
+const escapeText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let data, upcoming=false;
+function today(){
+  const now=new Date();
+  return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+}
+function show(){
+  const current=today();
+  for(const id of ['remove','tabs','legend']) el(id).hidden=!data;
+  el('intro').hidden=!!data;
+  el('upload').textContent=data?'Replace roster':'Import roster';
+  el('title').textContent=data?fmt(data.start)+' – '+fmt(data.end,{day:'numeric',month:'short',year:'numeric'}):'My roster';
+  el('sub').textContent=data?[data.bid&&'BP '+data.bid,'Local times',data.issued&&'Issued '+data.issued].filter(Boolean).join(' · '):'Qantas · Flight crew';
+  el('content').replaceChildren();
+  if(!data)return;
+  el('all').setAttribute('aria-pressed',!upcoming);
+  el('next').setAttribute('aria-pressed',upcoming);
+  let html='';
+  if(!upcoming){
+    const totals=[['Duty',data.duty],['Credit',data.credit],['TAFB',data.tafb],['Days off',data.rows.filter(r=>r.off).length]];
+    html='<div class="stats">'+totals.filter(([,v])=>v!=null).map(([k,v])=>'<div><small>'+k+'</small><b>'+escapeText(v)+'</b></div>').join('')+'</div>';
+  }
+  const rows=data.rows.filter(r=>!upcoming||r.date>=current||(r.date===current-day&&r.out<r.on));
+  if(!rows.length)html+='<p class="empty">No upcoming entries in this roster.</p>';
+  let previous='';
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i];
+    if(r.off){
+      let last=r.date;
+      while(rows[i+1]?.off&&rows[i+1].date===last+day)last=rows[++i].date;
+      html+='<div class="off"><span>'+date(r.date)+(last!==r.date?' – '+date(last):'')+'</span><span>'+(last===r.date?'Day off':'Days off')+'</span></div>';
+      previous='';continue;
+    }
+    if(r.pattern&&r.pattern!==previous)html+='<p class="meta"><b>'+escapeText(r.pattern)+'</b> · '+escapeText(r.crew||'Flight duty')+'</p>';
+    previous=r.pattern;
+    const route=r.legs.length?[r.legs[0].from,...r.legs.map(l=>l.to)].join(' → '):r.name;
+    const plus='<sup>+1</sup>';
+    html+='<details '+(upcoming||r.date===current?'open ':'')+(r.date===current?'class="today"':'')+'><summary><div><b>'+date(r.date)+'</b><small>'+escapeText(route)+'</small></div>';
+    if(r.on)html+='<b class="times"><span>'+clock(r.on)+'</span> – '+clock(r.out)+(r.out<r.on?plus:'')+'</b>';
+    html+='</summary><div class="info">';
+    r.legs.forEach((leg,j)=>{
+      const f=escapeText(r.flights[j]);
+      const next=leg.date!==new Date(r.date).toUTCString().slice(5,11).replace(' ','');
+      html+='<div class="leg"><b class="'+(f.startsWith('P')?'position':'')+'">'+f+'</b><div><b>'+escapeText(leg.from)+'</b> '+clock(leg.dep)+(next?plus:'')+'</div><span>→</span><div><b>'+escapeText(leg.to)+'</b> '+clock(leg.arr)+(next||leg.arr<leg.dep?plus:'')+'</div></div>';
+    });
+    html+='<div class="meta">'+escapeText([r.duration&&'Duty '+r.duration,r.port&&r.port+' rest '+r.rest,!r.duration&&r.name].filter(Boolean).join(' · '))+'</div></div></details>';
+  }
+  el('content').innerHTML=html;
+}
+el('upload').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  e.target.value=''; el('message').textContent='';
+  try{
+    if(file.size>2000000)throw Error('Choose a webCIS text export under 2 MB.');
+    const source=await file.text();
+    const parsed=parseRoster(source);
+    if(data&&!confirm('Replace the saved roster with '+date(parsed.start)+' – '+date(parsed.end)+'?'))return;
+    localStorage.setItem(key,JSON.stringify(parsed));
+    data=parsed;upcoming=false;show();
+  }catch(err){el('message').textContent='Import failed. '+err.message;}
+};
+el('remove').onclick=()=>{
+  if(confirm('Delete the saved roster from this browser?')){
+    localStorage.removeItem(key);data=null;el('message').textContent='';show();
+  }
+};
+el('all').onclick=()=>{upcoming=false;show()};
+el('next').onclick=()=>{upcoming=true;show()};
+try{const saved=localStorage.getItem(key);
+if(saved)data=JSON.parse(saved);show()}catch{el('message').textContent='Could not open saved data. Allow site storage and import again.'}
+async function offline(){
+  try{
+    await navigator.serviceWorker.register('./sw.js');
+    const check=async()=>{
+      if(navigator.serviceWorker.controller && await caches.match('./roster.html') && await caches.match('./roster.js?v=85')){
+        el('status').textContent='✓ Ready offline'; return true;
+      }
+    };
+    navigator.serviceWorker.addEventListener('controllerchange',check);
+    if(await check())return;
+    setTimeout(async()=>{if(!await check())el('status').textContent='Reconnect and reload'},20000);
+  }catch{el('status').textContent='Offline access unavailable'}
+}
+offline();
+</script>
+</body></html>
