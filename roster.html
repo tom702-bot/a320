@@ -43,6 +43,13 @@ sup{font-size:.7em}
 .leg div:last-child{text-align:right}.position{color:#745095}
 .meta{padding:5px 0;overflow-wrap:anywhere}
 .today{box-shadow:0 0 0 2px #008568}
+#content .past,#content .past *{color:#616974}
+details.past,.off.past{background:#e2e6ea}
+.leg.past{background:#edf0f3;border-radius:5px}
+.day-label{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:15px 0 7px;font-weight:700;color:#006959}
+.day-label:after{content:'';flex:1;height:1px;background:#91bdb5}
+.day-label.done{color:#616974}
+.day-label.done:after{background:#bcc4ca}
 footer{padding:12px 0 calc(24px + env(safe-area-inset-bottom))}
 @media(max-width:390px){main{padding:10px}summary{gap:4px;padding:12px 9px}.leg{font-size:14px}.info{margin:0 9px}}
 #periods{width:100%;font:inherit;background:white;color:#10243c;padding:12px;border-radius:10px;border:1px solid #bfccd7;margin-top:6px}
@@ -62,10 +69,10 @@ footer{padding:12px 0 calc(24px + env(safe-area-inset-bottom))}
 <section class="empty" id="intro"><h2>Open a webCIS roster</h2><p>Choose the local-time <b>.txt</b> export from Files. Include the duty summary and all pattern pages.</p><p>Once you see <b>Ready offline</b>, you can reopen this page and import files even in flight mode.</p></section>
 <label id="picker" hidden>Saved bid periods<select id="periods"></select></label><div id="tabs" hidden><button id="today">Today</button><button id="all">Full roster</button><button id="next">Upcoming</button></div>
 <div id="content"></div>
-<footer><p id="legend" hidden>Green times show sign-on. +1 means the next day. P = positioning, T = training. Tap a duty for details.</p>
+<footer><p id="legend" hidden>Grey shows completed entries. Sign-on is green until sign-off. +1 means the next day. P = positioning, T = training. Tap a duty for details.</p>
 <p>Saved in this browser only. Clearing site data removes your roster. Check webCIS for changes before duty.</p></footer>
 </main>
-<script src="roster.js?v=85"></script>
+<script src="roster.js?v=89"></script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id), key=location.pathname.split('/').at(-2)+'.webcis.v1', day=86400000;
@@ -91,8 +98,16 @@ function today(){
   const now=new Date();
   return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
 }
-function show(){
-  const current=today();
+let lastState='',lastDay=today();
+function snapshot(){
+  const clock=rosterTiming();
+  const states=new Map(periods.flatMap(p=>p.rows.map(r=>[r,clock.inspect(r)])));
+  const signature=[clock.deviceDate,...Array.from(states.values(),s=>[s.past,...s.sectors.map(x=>x.past)].join())].join('|');
+  return {states,signature,current:clock.deviceDate};
+}
+function show(frame=snapshot()){
+  const {states,signature,current}=frame;
+  lastState=signature;lastDay=current;
   for(const id of ['remove','tabs','legend','picker']) el(id).hidden=!data;
   el('intro').hidden=!!data;
   el('upload').textContent=data?'Import another roster':'Import roster';
@@ -109,28 +124,34 @@ function show(){
     const totals=[['Duty',data.duty],['Credit',data.credit],['TAFB',data.tafb],['Days off',data.rows.filter(r=>r.off).length]];
     html='<div class="stats">'+totals.filter(([,v])=>v!=null).map(([k,v])=>'<div><small>'+k+'</small><b>'+escapeText(v)+'</b></div>').join('')+'</div>';
   }
-  const rows=(view==='all'?data.rows:periods.flatMap(p=>p.rows)).filter(r=>view==='all'||(view==='today'?r.date===current:r.date>=current)||(r.date===current-day&&r.out<r.on));
+  const rows=(view==='all'?data.rows:periods.flatMap(p=>p.rows)).filter(r=>view==='all'||(view==='today'?states.get(r).today:!states.get(r).past));
   if(!rows.length)html+='<p class="empty">'+(view==='today'?'No duty or day off recorded for today.':'No upcoming entries in your saved periods.')+'</p>';
   let previous='';
   for(let i=0;i<rows.length;i++){
-    const r=rows[i];
+    const r=rows[i],state=states.get(r);
+    const style=state.past?'past':state.today?'today':'';
+    const marker=state.today?'<div class="day-label'+(state.past?' done':'')+'">Today · '+date(current)+(state.past?' · Completed':'')+'</div>':'';
     if(r.off){
       let last=r.date;
-      while(rows[i+1]?.off&&rows[i+1].date===last+day)last=rows[++i].date;
-      html+='<div class="off"><span>'+date(r.date)+(last!==r.date?' – '+date(last):'')+'</span><span>'+(last===r.date?'Day off':'Days off')+'</span></div>';
+      while(rows[i+1]?.off&&rows[i+1].date===last+day&&states.get(rows[i+1]).past===state.past&&states.get(rows[i+1]).today===state.today)last=rows[++i].date;
+      html+=marker+'<div class="off '+style+'"><span>'+date(r.date)+(last!==r.date?' – '+date(last):'')+'</span><span>'+(last===r.date?'Day off':'Days off')+'</span></div>';
       previous='';continue;
     }
-    if(r.pattern&&r.pattern!==previous)html+='<p class="meta"><b>'+escapeText(r.pattern)+'</b> · '+escapeText(r.crew||'Flight duty')+'</p>';
+    if(r.pattern&&r.pattern!==previous){
+      let end=i;
+      while(rows[end+1]?.pattern===r.pattern)end++;
+      html+='<p class="meta'+(states.get(rows[end]).past?' past':'')+'"><b>'+escapeText(r.pattern)+'</b> · '+escapeText(r.crew||'Flight duty')+'</p>';
+    }
     previous=r.pattern;
     const route=r.legs.length?[r.legs[0].from,...r.legs.map(l=>l.to)].join(' → '):r.name;
     const plus='<sup>+1</sup>';
-    html+='<details '+(view!=='all'||r.date===current?'open ':'')+(r.date===current?'class="today"':'')+'><summary><div><b>'+date(r.date)+'</b><small>'+escapeText(route)+'</small></div>';
-    if(r.on)html+='<b class="times"><span>'+clock(r.on)+'</span> – '+clock(r.out)+(r.out<r.on?plus:'')+'</b>';
+    html+=marker+'<details data-row="'+periods.flatMap(p=>p.rows).indexOf(r)+'" '+(view!=='all'||(state.today&&!state.past)?'open ':'')+'class="'+style+'"><summary><div><b>'+date(r.date)+'</b><small>'+escapeText(route)+'</small></div>';
+    if(r.on)html+='<b class="times"><span>'+clock(r.on)+'</span> – '+clock(r.out)+(state.nights?plus:'')+'</b>';
     html+='</summary><div class="info">';
     r.legs.forEach((leg,j)=>{
       const f=escapeText(r.flights[j]);
-      const next=leg.date!==new Date(r.date).toUTCString().slice(5,11).replace(' ','');
-      html+='<div class="leg"><b class="'+(f.startsWith('P')?'position':'')+'">'+f+'</b><div><b>'+escapeText(leg.from)+'</b> '+clock(leg.dep)+(next?plus:'')+'</div><span>→</span><div><b>'+escapeText(leg.to)+'</b> '+clock(leg.arr)+(next||leg.arr<leg.dep?plus:'')+'</div></div>';
+      const sector=state.sectors[j];
+      html+='<div class="leg'+(sector.past?' past':'')+'"><b class="'+(f.startsWith('P')?'position':'')+'">'+f+'</b><div><b>'+escapeText(leg.from)+'</b> '+clock(leg.dep)+(sector.depNext?plus:'')+'</div><span>→</span><div><b>'+escapeText(leg.to)+'</b> '+clock(leg.arr)+(sector.arrNext?plus:'')+'</div></div>';
     });
     html+='<div class="meta">'+escapeText([r.duration&&'Duty '+r.duration,r.port&&r.port+' rest '+r.rest,!r.duration&&r.name].filter(Boolean).join(' · '))+'</div></div></details>';
   }
@@ -171,11 +192,34 @@ for(const id of ['all','today','next'])el(id).onclick=()=>{
 try{const saved=JSON.parse(localStorage.getItem(key)||'null');
 periods=saved?.version===2?saved.periods:saved?[saved]:[];
 data=preferred();show()}catch{el('message').textContent='Could not open saved data. Allow site storage and import again.'}
+// Update at the next clock minute, including when a sleeping phone wakes up.
+function refreshTime(){
+  if(!data)return;
+  const frame=snapshot();
+  if(frame.signature===lastState)return;
+  const openRows=new Map([...el('content').querySelectorAll('details')].map(d=>[d.dataset.row,d.open]));
+  if(lastDay!==frame.current && (view!=='all'||(data.start<=lastDay&&lastDay<=data.end)))data=preferred();
+  show(frame);
+  for(const row of el('content').querySelectorAll('details')){
+    if(openRows.has(row.dataset.row))row.open=openRows.get(row.dataset.row);
+  }
+}
+let timer;
+function syncClock(){
+  clearTimeout(timer);
+  if(document.hidden)return;
+  refreshTime();
+  timer=setTimeout(syncClock,60050-Date.now()%60000);
+}
+document.addEventListener('visibilitychange',syncClock);
+window.addEventListener('pageshow',syncClock);
+window.addEventListener('focus',syncClock);
+syncClock();
 async function offline(){
   try{
     await navigator.serviceWorker.register('./sw.js');
     const check=async()=>{
-      if(navigator.serviceWorker.controller && await caches.match('./roster.html') && await caches.match('./roster.js?v=85')){
+      if(navigator.serviceWorker.controller && await caches.match('./roster.html') && await caches.match('./roster.js?v=89')){
         el('status').textContent='✓ Ready offline'; return true;
       }
     };
